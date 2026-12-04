@@ -18,11 +18,11 @@
     <menuitem id="menu_approval_request_my_approvals" name="My Requests" parent="approvals_menu_my_approvals" action="approval_request_action" sequence="10"/>
 
     <!-- Manager Menu -->
-    <menuitem id="approvals_menu_manager" name="Manager" parent="approvals_menu_root" sequence="30"/>
+    <menuitem id="approvals_menu_manager" name="Manager" parent="approvals_menu_root" sequence="30" groups="approvals.group_approval_manager_all"/>
     <menuitem id="menu_approval_request_to_review" name="Approvals to Review" parent="approvals_menu_manager" action="approval_request_action_to_review" sequence="10"/>
     <menuitem id="menu_approval_request_all" name="All Approvals" parent="approvals_menu_manager" action="approval_request_action_all" sequence="20"/>
 
     <!-- Configuration Menu -->
-    <menuitem id="approvals_menu_config" name="Configuration" parent="approvals_menu_root" sequence="100"/>
+    <menuitem id="approvals_menu_config" name="Configuration" parent="approvals_menu_root" sequence="100" groups="approvals.group_approval_manager"/>
     <menuitem id="approvals_category_menu_config" name="Approval Categories" parent="approvals_menu_config" action="approval_category_action" sequence="10"/>
 </odoo>
