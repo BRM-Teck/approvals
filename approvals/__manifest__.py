@@ -1,6 +1,6 @@
 {
     'name': 'Approvals',
-    'version': '19.0.1.1.5',
+    'version': '19.0.1.1.6',
     'category': 'Human Resources/Approvals',
     'summary': 'Create and validate approvals',
     'description': """
