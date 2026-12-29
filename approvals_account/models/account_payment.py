@@ -12,7 +12,9 @@ class AccountPayment(models.Model):
 
     @api.depends_context('uid')
     def _compute_is_approval_user(self):
-        category = self.env['approval.category'].search([('approval_type', '=', 'payment')], limit=1)
+        # sudo : le champ est lu à l'ouverture de la fiche, y compris par un
+        # utilisateur sans accès aux Validations.
+        category = self.env['approval.category'].sudo().search([('approval_type', '=', 'payment')], limit=1)
         is_user = self.env.user.has_group('approvals.group_approval_user')
         is_manager = self.env.user.has_group('approvals.group_approval_manager')
         if is_manager or (category and self.env.user in category.excluded_user_ids):
@@ -50,6 +52,8 @@ class AccountPayment(models.Model):
             if payment.approval_request_id and payment.approval_request_status != 'approved':
                 raise UserError(_("You cannot confirm this payment because the associated approval request is not yet approved."))
             
+            # Ouvrir la fiche est libre, confirmer exige toujours l'accès aux Validations.
+            self.env['approval.category'].check_access('read')
             if payment.is_approval_user and not payment.approval_request_id:
                 raise UserError(_("You must request approval before confirming this payment."))
         return super().action_post()

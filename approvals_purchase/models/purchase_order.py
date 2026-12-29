@@ -12,7 +12,9 @@ class PurchaseOrder(models.Model):
 
     @api.depends_context('uid')
     def _compute_is_approval_user(self):
-        category = self.env['approval.category'].search([('approval_type', '=', 'purchase')], limit=1)
+        # sudo : le champ est lu à l'ouverture de la fiche, y compris par un
+        # utilisateur sans accès aux Validations.
+        category = self.env['approval.category'].sudo().search([('approval_type', '=', 'purchase')], limit=1)
         is_user = self.env.user.has_group('approvals.group_approval_user')
         is_manager = self.env.user.has_group('approvals.group_approval_manager')
         if is_manager or (category and self.env.user in category.excluded_user_ids):
